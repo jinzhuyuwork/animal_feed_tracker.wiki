@@ -219,6 +219,7 @@ Response:
 ### Update Animal (Admin Only)
 
 **PATCH/PUT** /api/v1/animals/:id
+
 Headers:
 ```
 Authorization: Bearer <jwt_token>
@@ -250,6 +251,7 @@ Response:
 ### List Feeds
 
 **GET** /api/v1/feeds
+
 Headers:
 ```
 Authorization: Bearer <jwt_token>
@@ -286,7 +288,10 @@ Response:
 ```
 
 ### Filter Feeds By Category
-**GET** /api/v1/feeds?category=mineral
+**Example category names:** feed, mineral, supplement
+
+**GET** /api/v1/feeds?category=<category_name>
+
 Headers:
 ```
 Authorization: Bearer <jwt_token>
@@ -313,6 +318,7 @@ Response:
 ### Show One Feed
 
 **GET** /api/v1/feeds/:id
+
 Headers:
 ```
 Authorization: Bearer <jwt_token>
@@ -335,13 +341,14 @@ Response:
 ```
 ### Create Feed (Admin Only)
 
-POST /api/v1/feeds
+**POST** /api/v1/feeds
+
 Headers:
 ```
 Authorization: Bearer <jwt_token>
 ```
 Request:
-
+```
 {
   "feed": {
     "name": "Soybean Meal",
@@ -349,10 +356,11 @@ Request:
     "description": "High-protein supplement"
   }
 }
-
+```
 ### Update Feed (Admin Only)
 
 **PATCH/PUT** /api/v1/feeds/:id
+
 Headers:
 ```
 Authorization: Bearer <jwt_token>
@@ -370,6 +378,7 @@ Request:
 ### List Formulations
 
 **GET** /api/v1/formulations
+
 Headers:
 ```
 Authorization: Bearer <jwt_token>
@@ -402,6 +411,7 @@ Response:
 ### Show One Formulation
 
 **GET** /api/v1/formulations/:id
+
 Headers:
 ```
 Authorization: Bearer <jwt_token>
@@ -422,6 +432,7 @@ Response:
 ### Create Formulation (Admin Only)
 
 **POST** /api/v1/formulations
+
 Headers:
 ```
 Authorization: Bearer <jwt_token>
@@ -453,7 +464,7 @@ Request:
 
 ## 🔐 Authorization Rules
 
-- Admin users can create, update, and delete.
+- Admin users can create and update.
 
 - Regular users can only view (GET endpoints).
 
@@ -461,7 +472,7 @@ Request:
 
 ## ⚠️ Rate Limiting
 
-- Rack::Attack enforces 60 requests per minute per IP by default.
+- Rack::Attack enforces 60 requests per minute per IP and 5 login requests per 20 seconds per IP by default
 
 - When the limit is exceeded:
 ```
@@ -469,6 +480,11 @@ Request:
   "error": "Throttle limit reached. Try again later."
 }
 ```
+## 📝 Success Responses
+
+- 200 OK - Successful GET/sUPDATE.
+- 201 Created - Successful PATCH/PUT
+
 ## 📝 Error Responses
 
 - 401 Unauthorized – Missing or invalid token.
