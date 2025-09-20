@@ -97,6 +97,7 @@ Response:
     "weight": "450.5",
     "formulations": [
       {
+        "id": 1,
         "name": "High Protein",
         "description": "High protein formula",
         "quantity": "5.0",
@@ -112,6 +113,7 @@ Response:
         }
       },
       {
+        "id": 2,
         "name": "Minerals and other nutrients",
         "description": "Supply of essential trace minerals and other nutrients.",
         "quantity": "0.1",
@@ -465,35 +467,30 @@ Request:
 ## 🔐 Authorization Rules
 
 - Admin users can create and update.
-
 - Regular users can only view (GET endpoints).
-
 - Admin is determined by the admin boolean column in users table.
 
 ## ⚠️ Rate Limiting
 
-- Rack::Attack enforces 60 requests per minute per IP and 5 login requests per 20 seconds per IP by default
-
+- Rack::Attack enforces 60 requests per minute and 5 login requests per 20 seconds by default
 - When the limit is exceeded:
 ```
 {
-  "error": "Throttle limit reached. Try again later."
+  "error": "Rate limit exceeded. Please try again later"
 }
 ```
 ## 📝 Success Responses
 
-- 200 OK - Successful GET/sUPDATE.
-- 201 Created - Successful PATCH/PUT
+- 200 OK - Successful GET/UPDATE.
+- 201 Created - Successful PATCH/PUT.
 
 ## 📝 Error Responses
 
 - 401 Unauthorized – Missing or invalid token.
-
 - 403 Forbidden – Insufficient permissions (not admin).
-
 - 404 Not Found – Resource not found.
-
-- 422 Unprocessable Entity – Validation errors.
+- 422 Unprocessable Content – Validation errors.
+- 429 Too Many Requests - Rate Limit exceeds.
 
 ## 🛠 Example cURL Usage
 ### Login
