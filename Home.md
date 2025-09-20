@@ -4,6 +4,9 @@ The Animal Feed Tracker API lets you manage animals, feeds, and formulations.
 It uses JWT authentication (via Devise + devise-jwt) and enforces authorization (only admins can create/update/delete).
 All responses are in JSON.
 
+## 🌐 Base URL
+https://animal-feed-tracker.onrender.com/
+
 ## 🔒 Authentication
 ### Sign Up
 **POST** /users
@@ -495,12 +498,12 @@ Request:
 ## 🛠 Example cURL Usage
 ### Login
 ```
-curl -X POST http://localhost:3000/users/sign_in \
+curl -X POST https://animal-feed-tracker.onrender.com/users/sign_in \
 -H "Content-Type: application/json" \
 -d '{"user":{"email":"user@example.com","password":"password123"}}'
 ```
 ### Use token
 ```
-curl http://localhost:3000/api/v1/animals \
+curl https://animal-feed-tracker.onrender.com/api/v1/animals \
 -H "Authorization: Bearer <token>"
 ```
