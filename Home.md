@@ -1,4 +1,4 @@
-# 🐾 Animal Feed Tracker API — API Documentation
+# 🐾 Animal Feed Tracker API — API SPECIFICATIONS
 
 The Animal Feed Tracker API lets you manage animals, feeds, and formulations.
 It uses JWT authentication (via Devise + devise-jwt) and enforces authorization (only admins can create/update/delete).
@@ -15,9 +15,9 @@ Request:
 ```
 {
   "user": {
-    "email": "user@example.com",
-    "password": "password123",
-    "password_confirmation": "password123"
+    "email": "user@test.com",
+    "password": "test123",
+    "password_confirmation": "test123"
   }
 }
 ```
@@ -27,7 +27,7 @@ Response:
 {
   "user": {
     "id": 1,
-    "email": "user@example.com",
+    "email": "user@test.com",
     "created_at": "2025-09-19T14:26:50.723Z",
     "updated_at":"2025-09-19T14:26:50.723Z",
     "admin":false
@@ -44,8 +44,8 @@ Request:
 ```
 {
   "user": {
-    "email": "user@example.com",
-    "password": "password123"
+    "email": "user@test.com",
+    "password": "test123"
   }
 }
 ```
@@ -73,7 +73,7 @@ Response:
 ```
 {
   "id": 1,
-  "email": "user@example.com",
+  "email": "user@test.com",
   "created_at": "2025-09-19T14:26:50.723Z",
   "updated_at":"2025-09-19T14:26:50.723Z",
   "admin":false
@@ -500,7 +500,7 @@ Request:
 ```
 curl -X POST https://animal-feed-tracker.onrender.com/users/sign_in \
 -H "Content-Type: application/json" \
--d '{"user":{"email":"user@example.com","password":"password123"}}'
+-d '{"user":{"email":"user@test.com","password":"test123"}}'
 ```
 ### Use token
 ```
