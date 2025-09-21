@@ -1,4 +1,4 @@
-# 🐾 Animal Feed Tracker API — API SPECIFICATIONS
+# 🐾 Animal Feed Tracker API — Specifications
 
 The Animal Feed Tracker API lets you manage animals, feeds, and formulations.
 It uses JWT authentication (via Devise + devise-jwt) and enforces authorization (only admins can create/update/delete).
